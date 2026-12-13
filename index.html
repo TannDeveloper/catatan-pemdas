@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐘 Catatan Interaktif: Pemrograman Dasar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <span class="logo-php" aria-hidden="true">&lt;?php</span>
+    <span class="txt">Catatan Interaktif <b>Pemrograman Dasar</b></span>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill fire" title="Jawaban benar beruntun"><span aria-hidden="true">🔥</span><span id="streak">0</span></span>
+  <span class="pill" title="Skor quiz"><span aria-hidden="true">⭐</span><span id="score">0/25</span></span>
+  <button class="icon-btn" id="ov-btn" aria-label="Lihat semua slide" title="Semua slide"><span aria-hidden="true">▦</span></button>
+  <button class="icon-btn" id="fs-btn" aria-label="Layar penuh" title="Layar penuh"><span aria-hidden="true">⛶</span></button>
+</header>
+
+<main class="stage" id="stage">
+  <div class="track" id="track"></div>
+</main>
+
+<footer class="bottombar">
+  <button class="nav-btn" id="prev-btn"><span aria-hidden="true">←</span><span class="lbl">Sebelumnya</span></button>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-meta"><span class="chap" id="chap-label"></span><span id="counter"></span></div>
+  </div>
+  <button class="nav-btn next" id="next-btn"><span class="lbl">Berikutnya</span><span aria-hidden="true">→</span></button>
+</footer>
+
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="ov-head">
+    <h2>Semua Slide</h2>
+    <div class="flex-spacer"></div>
+    <button class="icon-btn" id="ov-close" aria-label="Tutup"><span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
