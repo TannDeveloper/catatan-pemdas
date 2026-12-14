@@ -370,3 +370,18 @@ tr:nth-child(even) td{background:#faf6ec}
   .track{transition-duration:.25s}
   .kw-card,.map-card,.opt,.btn,.icon-btn,.nav-btn{transition:none}
 }
+/* ---------- latihan kode (php-wasm) ---------- */
+.ex-box{background:var(--card);border:1.5px solid var(--c,var(--php));border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ex-editor{display:block;width:100%;min-height:250px;resize:vertical;font-family:'JetBrains Mono',monospace;font-size:.84rem;line-height:1.6;background:#2a2620;color:#ece4d2;caret-color:#e5a853;border:none;border-bottom:1px solid var(--line);padding:1rem 1.1rem;tab-size:4}
+.ex-editor:focus{outline:3px solid var(--php);outline-offset:-3px}
+.ex-bar{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;padding:.75rem 1rem;background:#f4eddd}
+.ex-status{margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
+.ex-status.ok{color:var(--ok)} .ex-status.bad{color:var(--bad)}
+.ex-out{padding:1rem 1.1rem;background:#faf7ee;border-top:1px dashed var(--line);font-size:.88rem;line-height:1.55}
+.ex-out.ok{background:var(--ok-bg)} .ex-out.bad{background:var(--bad-bg)}
+.ex-out .ok{color:var(--ok);font-weight:700} .ex-out .bad{color:var(--bad);font-weight:700}
+.ex-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin-top:.45rem;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.ex-hint{background:#f3ead1}
+.ex-sol{background:#e7efe9}
+.ex-exp{background:#f8e3dc}
+.map-card .meta-right{display:flex;gap:.4rem;align-items:center}

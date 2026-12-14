@@ -36,3 +36,12 @@ Setiap teknik visual punya alasan tertulis: gradient lembut hanya di slide pembu
 - Semua materi disarikan dari 5 PPTX: Form & Input (P9), Validasi filter_var (P10), String (P11), File Handling (P12), Koneksi MySQL (P13)
 - Soal quiz 25 butir (5/materi), sumber dari: kuis kilat di PPT, pertanyaan ujian konsep, dan variasi pemahaman
 - Tidak ada em dash, tidak ada statistik fiktif; skor = hasil pengerjaan pengguna
+
+## Latihan Kode (fitur baru)
+
+- **Cara kerja**: 10 latihan (2/materi) — slide "Latihan Kode" setelah Jebakan & Tips. Siswa menulis PHP 8.4 langsung di textarea, lalu tombol *Jalankan* (lihat output mentah) atau *Cek Jawaban* (bandingkan output dengan yang diharapkan → ✅/❌ + tampil output aktual vs target).
+- **Engine**: php-wasm (PHP 8.4, `php-wasm@0.2.0` dari jsdelivr CDN) dijalankan di **Web Worker** — infinite loop di kode siswa hanya membekukan worker, dibunuh otomatis setelah 8 detik, halaman tetap hidup, worker di-spawn ulang. Butuh internet saat pertama kali (±12 MB wasm, lalu di-cache browser). Tanpa internet: semua materi/quiz tetap jalan, latihan kode menampilkan pesan gagal muat engine.
+- **Shim worker**: glue php-wasm butuh `window`/`document` yang tidak ada di worker → `self.window = self` + stub `document` (Proxy no-op) sebelum import.
+- **Isolasi antar run**: runtime PHP persisten dalam satu worker; tiap run dibungkus namespace unik (`namespace r<stamp>;`) agar `function` dari percobaan sebelumnya tidak "Cannot redeclare".
+- **Progres**: jawaban benar tersimpan di `localStorage` (key `pemdas-latihan`), badge "Kode n/2" di kartu peta materi ikut ter-update (sama seperti badge quiz).
+- **Soal**: semua soal = fungsi kecil dengan output deterministik, mode `exact` (nomor) atau `contains` (teks). Materi DB (P13) sengaja tanpa mysqli (tidak ada server MySQL di wasm) — diganti latihan query prepared string & simulasi SELECT pakai array.

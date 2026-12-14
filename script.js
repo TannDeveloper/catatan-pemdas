@@ -117,7 +117,56 @@ if ($umur >= 17) {
       { src: "kuis", q: "Agar checkbox jamak diterima PHP sebagai array, name-nya ditulis?", o: ["name='hobi'", "name='hobi[]'", "name='[hobi]'", "name='hobi()'"], a: 1, why: "Tanda [] membuat PHP mengumpulkan semua nilai centang menjadi array $hobi." },
       { src: "ujian", q: "Radio yang TIDAK dipilih saat submit akan?", o: ["Terkirim dengan nilai kosong", "Terkirim dengan nilai '0'", "Tidak terkirim sama sekali", "Menyebabkan error fatal"], a: 2, why: "Elemen yang tidak dipilih tidak ikut dalam request. Gunakan ?? dan isset() untuk menanganinya." },
       { src: "variasi", q: "Fungsi yang mengubah input '<b>Halo</b>' menjadi teks aman (tidak dieksekusi browser) adalah?", o: ["trim()", "empty()", "htmlspecialchars()", "count()"], a: 2, why: "htmlspecialchars() mengubah < menjadi &lt;, sehingga script atau tag tidak dieksekusi (anti-XSS)." }
-    ]
+    ],
+    latihan: [
+      {
+        judul: "Sapa pengunjung",
+        soal: "Lengkapi fungsi sapa() agar menerima $nama dan $umur lalu MENGEMBALIKAN (return, bukan echo) teks persis: Halo Budi, kamu 19 tahun.",
+        starter: `<?php
+// Lengkapi fungsi sapa().
+// Kembalikan (return) teks: Halo Budi, kamu 19 tahun.
+function sapa($nama, $umur) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo sapa("Budi", 19) . PHP_EOL;
+echo sapa("Siti", 22);`,
+        cek: { mode: "exact", expect: "Halo Budi, kamu 19 tahun.\nHalo Siti, kamu 22 tahun." },
+        hint: "Pakai interpolasi string: \"Halo $nama, kamu $umur tahun.\" lalu return. Perhatikan titik dan koma di akhir kalimat.",
+        solusi: `<?php
+function sapa($nama, $umur) {
+    return "Halo $nama, kamu $umur tahun.";
+}
+
+echo sapa("Budi", 19) . PHP_EOL;
+echo sapa("Siti", 22);`
+      },
+      {
+        judul: "Cek umur: dewasa atau belum",
+        soal: "Lengkapi fungsi status() agar mengembalikan \"Dewasa\" jika $umur >= 17, selain itu \"Di bawah umur\".",
+        starter: `<?php
+function status($umur) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo status(20) . PHP_EOL;
+echo status(16) . PHP_EOL;
+echo status(17);`,
+        cek: { mode: "exact", expect: "Dewasa\nDi bawah umur\nDewasa" },
+        hint: "Gunakan if ($umur >= 17) { return \"Dewasa\"; } else { return \"Di bawah umur\"; }",
+        solusi: `<?php
+function status($umur) {
+    if ($umur >= 17) {
+        return "Dewasa";
+    }
+    return "Di bawah umur";
+}
+
+echo status(20) . PHP_EOL;
+echo status(16) . PHP_EOL;
+echo status(17);`
+      }
+    ],
   },
 
   {
@@ -216,7 +265,61 @@ if (!in_array($gender, $daftarGender, true)) {
       { src: "ujian", q: "Umur harus bilangan bulat 17-60. Cara yang benar?", o: ["filter_var($umur, FILTER_VALIDATE_INT)", "filter_var($umur, FILTER_VALIDATE_INT, ['options' => ['min_range' => 17, 'max_range' => 60]])", "(int) $umur saja", "strlen($umur) > 17"], a: 1, why: "Options min_range dan max_range membatasi rentang. '70' di luar 17-60 akan ditolak (false)." },
       { src: "variasi", q: "Apa itu whitelist untuk radio dan select di PHP?", o: ["Membandingkan nilai dengan in_array($nilai, $daftar, true)", "Menghapus semua pilihan", "Mengubah radio jadi checkbox", "Menggunakan strlen pada semua input"], a: 0, why: "Whitelist = nilai harus ada di daftar yang diizinkan. in_array dengan parameter ketiga true memastikan kecocokan ketat." },
       { src: "kuis", q: "filter_var('yes', FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) menghasilkan?", o: ["false", "NULL", "true", "'yes'"], a: 2, why: "'yes' adalah nilai boolean valid (yes/no/on/off/1/0), jadi dikembalikan true. FILTER_NULL_ON_FAILURE membuat input tak dikenal jadi NULL, bukan false." }
-    ]
+    ],
+    latihan: [
+      {
+        judul: "Validasi email dengan filter_var()",
+        soal: "Lengkapi cekEmail(): kembalikan \"valid\" jika filter_var($email, FILTER_VALIDATE_EMAIL) berhasil, selain itu \"tidak valid\". Ingat materi ini: bandingkan hasilnya dengan === false.",
+        starter: `<?php
+function cekEmail($email) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo cekEmail("budi@kampus.ac.id") . PHP_EOL;
+echo cekEmail("budi@") . PHP_EOL;
+echo cekEmail("budi@@kampus.ac.id");`,
+        cek: { mode: "exact", expect: "valid\ntidak valid\ntidak valid" },
+        hint: "$hasil = filter_var($email, FILTER_VALIDATE_EMAIL); if ($hasil === false) return \"tidak valid\"; return \"valid\";",
+        solusi: `<?php
+function cekEmail($email) {
+    $hasil = filter_var($email, FILTER_VALIDATE_EMAIL);
+    if ($hasil === false) {
+        return "tidak valid";
+    }
+    return "valid";
+}
+
+echo cekEmail("budi@kampus.ac.id") . PHP_EOL;
+echo cekEmail("budi@") . PHP_EOL;
+echo cekEmail("budi@@kampus.ac.id");`
+      },
+      {
+        judul: "Rentang umur 17-60",
+        soal: "Lengkapi cekUmur() agar mengembalikan boolean true HANYA jika $umur bilangan bulat 17-60 (inklusif). Pakai FILTER_VALIDATE_INT dengan opsi min_range 17 dan max_range 60, lalu bandingkan ketat dengan === false.",
+        starter: `<?php
+function cekUmur($umur) {
+    // TULIS KODE KAMU DI SINI
+}
+
+var_export(cekUmur(20)); echo PHP_EOL;
+var_export(cekUmur(70)); echo PHP_EOL;
+var_export(cekUmur(17)); echo PHP_EOL;
+var_export(cekUmur("dua belas"));`,
+        cek: { mode: "exact", expect: "true\nfalse\ntrue\nfalse" },
+        hint: "return filter_var($umur, FILTER_VALIDATE_INT, [\"options\" => [\"min_range\" => 17, \"max_range\" => 60]]) !== false;",
+        solusi: `<?php
+function cekUmur($umur) {
+    return filter_var($umur, FILTER_VALIDATE_INT, [
+        "options" => ["min_range" => 17, "max_range" => 60]
+    ]) !== false;
+}
+
+var_export(cekUmur(20)); echo PHP_EOL;
+var_export(cekUmur(70)); echo PHP_EOL;
+var_export(cekUmur(17)); echo PHP_EOL;
+var_export(cekUmur("dua belas"));`
+      }
+    ],
   },
 
   {
@@ -302,7 +405,56 @@ echo substr($kode, 4);          // 2026-0042`.trim(),
       { src: "ujian", q: "substr('Pemrograman', -3) menghasilkan?", o: ["Pem", "man", "n", "ograman"], a: 1, why: "Indeks negatif dihitung dari belakang. -3 mengambil 3 karakter terakhir: 'man'." },
       { src: "ujian", q: "Mengapa strlen('Café') = 5 padahal hanya 4 huruf?", o: ["PHP menghitung spasi", "Karena é memakai 2 byte di UTF-8", "Fungsi salah", "Karena huruf besar dihitung 2 kali"], a: 1, why: "é (beraksen) disimpan 2 byte. strlen menghitung byte; mb_strlen menghitung karakter sebenarnya = 4." },
       { src: "variasi", q: "$s = 'budi'; strtoupper($s); echo $s; apa yang tercetak?", o: ["BUDI", "budi", "Budi", "error"], a: 1, why: "Fungsi string mengembalikan hasil BARU dan tidak mengubah variabel asli. Hasilnya harus disimpan: $s = strtoupper($s);" }
-    ]
+    ],
+    latihan: [
+      {
+        judul: "Kapitalisasi tiap kata (tanpa ucwords)",
+        soal: "Lengkapi judul() untuk mengubah huruf pertama tiap kata jadi kapital TANPA memakai ucwords(). Petunjuk: explode dengan spasi, ucfirst() tiap kata, lalu implode.",
+        starter: `<?php
+function judul($teks) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo judul("saya suka php") . PHP_EOL;
+echo judul("buku catatan pemrograman dasar");`,
+        cek: { mode: "exact", expect: "Saya Suka Php\nBuku Catatan Pemrograman Dasar" },
+        hint: "$kata = explode(\" \", $teks); ubah tiap elemen dengan ucfirst() memakai foreach, terakhir return implode(\" \", $kata);",
+        solusi: `<?php
+function judul($teks) {
+    $kata = explode(" ", $teks);
+    foreach ($kata as $i => $k) {
+        $kata[$i] = ucfirst($k);
+    }
+    return implode(" ", $kata);
+}
+
+echo judul("saya suka php") . PHP_EOL;
+echo judul("buku catatan pemrograman dasar");`
+      },
+      {
+        judul: "Ringkas teks panjang",
+        soal: "Lengkapi ringkas(): jika strlen($teks) melebihi $max, potong dengan substr() menjadi $max karakter lalu tambahkan \"...\"; jika tidak, kembalikan $teks apa adanya.",
+        starter: `<?php
+function ringkas($teks, $max) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo ringkas("Pemrograman Dasar", 10) . PHP_EOL;
+echo ringkas("PHP", 10);`,
+        cek: { mode: "exact", expect: "Pemrogram...\nPHP" },
+        hint: "if (strlen($teks) > $max) { return substr($teks, 0, $max) . \"...\"; } return $teks;",
+        solusi: `<?php
+function ringkas($teks, $max) {
+    if (strlen($teks) > $max) {
+        return substr($teks, 0, $max) . "...";
+    }
+    return $teks;
+}
+
+echo ringkas("Pemrograman Dasar", 10) . PHP_EOL;
+echo ringkas("PHP", 10);`
+      }
+    ],
   },
 
   {
@@ -397,7 +549,59 @@ fclose($f);`.trim(),
       { src: "ujian", q: "Isi file 'ABCDEF'. Eksekusi fread($f, 3) lalu fread($f, 2). Total yang terbaca?", o: ["ABC", "ABCDE", "ABCDF", "DE"], a: 1, why: "Pointer bergeser setiap baca: baca pertama 'ABC', baca kedua lanjut dari posisi 3 mengambil 'DE'. Total 'ABCDE'." },
       { src: "kuis", q: "Cara menambah baris di akhir file tanpa menghapus isi lama?", o: ["fopen($file, 'w')", "fopen($file, 'a') lalu fwrite()", "fopen($file, 'r') lalu fwrite()", "unlink($file)"], a: 1, why: "Mode a menulis di akhir file dan mempertahankan isi lama. Mode w justru mengosongkannya." },
       { src: "variasi", q: "Dua pengunjung membaca counter 5 bersamaan, keduanya menulis 6. Angka akhir?", o: ["7 (benar)", "6 (satu kunjungan hilang)", "8", "5"], a: 1, why: "Tanpa kunci, keduanya baca 5 lalu tulis 6, jadi satu kunjungan hilang. Solusi: flock(LOCK_EX)." }
-    ]
+    ],
+    latihan: [
+      {
+        judul: "Tambah baris dengan mode 'a'",
+        soal: "File buku_tamu.txt sudah dibuat berisi \"Budi\". Tulis kode untuk MEMBUKA file dengan mode \"a\", MENULIS \"| Siti\", lalu MENUTUPnya. Baris echo paling bawah sudah tersedia — jangan diubah.",
+        starter: `<?php
+$file = "buku_tamu.txt";
+
+// JANGAN diubah: buat file berisi "Budi".
+file_put_contents($file, "Budi");
+
+// TULIS KODE KAMU DI SINI: fopen($file, "a") -> fwrite -> fclose
+
+echo file_get_contents($file);`,
+        cek: { mode: "exact", expect: "Budi| Siti" },
+        hint: "$f = fopen($file, \"a\"); fwrite($f, \"| Siti\"); fclose($f); — mode a menambah di akhir tanpa menghapus isi lama.",
+        solusi: `<?php
+$file = "buku_tamu.txt";
+
+file_put_contents($file, "Budi");
+
+$f = fopen($file, "a");
+fwrite($f, "| Siti");
+fclose($f);
+
+echo file_get_contents($file);`
+      },
+      {
+        judul: "Pointer fread: baca 3 lalu 2",
+        soal: "File data.txt berisi \"ABCDEF\". Tulis kode: buka mode \"r\", baca 3 karakter, lalu baca 2 karakter lagi. Gabungkan keduanya ke variabel $hasil (pakai operator .), lalu tutup file. Variabel $hasil akan di-echo di bawah.",
+        starter: `<?php
+$file = "data.txt";
+
+// JANGAN diubah: buat file berisi ABCDEF.
+file_put_contents($file, "ABCDEF");
+
+// TULIS KODE KAMU DI SINI: fopen -> fread 3 -> fread 2 -> gabung -> fclose
+
+echo $hasil;`,
+        cek: { mode: "exact", expect: "ABCDE" },
+        hint: "$f = fopen($file, \"r\"); $hasil = fread($f, 3) . fread($f, 2); fclose($f); — pointer bergeser setiap pembacaan.",
+        solusi: `<?php
+$file = "data.txt";
+
+file_put_contents($file, "ABCDEF");
+
+$f = fopen($file, "r");
+$hasil = fread($f, 3) . fread($f, 2);
+fclose($f);
+
+echo $hasil;`
+      }
+    ],
   },
 
   {
@@ -506,7 +710,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       { src: "ujian", q: "Setelah baris terakhir dibaca, mysqli_fetch_assoc() mengembalikan?", o: ["false", "NULL", "Array kosong", "0"], a: 1, why: "fetch_assoc mengembalikan NULL saat tidak ada baris lagi, sehingga while (...) berhenti." },
       { src: "ujian", q: "Input ' OR '1'='1 pada WHERE nim = '$nim' berbahaya karena?", o: ["Membuat query lambat", "Semua baris cocok, data bocor (SQL injection)", "Menghapus tabel", "Tidak berbahaya"], a: 1, why: "Tanda ' menutup teks lebih awal, sisa isian dibaca sebagai perintah SQL. '1'='1' selalu benar, semua baris lolos. Solusi: prepared statement." },
       { src: "variasi", q: "Kenapa NIM sebaiknya VARCHAR, bukan INT?", o: ["Karena INT lebih lambat", "NIM bisa diawali 0 dan tidak dihitung (bukan angka operasional)", "Karena VARCHAR lebih hemat", "Tidak ada bedanya"], a: 1, why: "NIM seperti '20260001' bukan bilangan yang dihitung. INT juga menghilangkan angka 0 di depan. Aturan: kode identitas pakai VARCHAR." }
-    ]
+    ],
+    latihan: [
+      {
+        judul: "Query aman: jangan gabung string",
+        soal: "Lengkapi sqlCari() agar MENGEMBALIKAN string query dengan placeholder \"?\" (prepared statement) — TANPA menggabungkan $nim ke dalam SQL.",
+        starter: `<?php
+function sqlCari($nim) {
+    // TULIS KODE KAMU DI SINI
+    // Harus menghasilkan: SELECT * FROM mahasiswa WHERE nim = ?
+}
+
+echo sqlCari("20260001");`,
+        cek: { mode: "contains", expect: "SELECT * FROM mahasiswa WHERE nim = ?" },
+        hint: "Cukup return \"SELECT * FROM mahasiswa WHERE nim = ?\"; — data dikirim terpisah lewat bind_param, bukan digabung ke string SQL.",
+        solusi: `<?php
+function sqlCari($nim) {
+    return "SELECT * FROM mahasiswa WHERE nim = ?";
+}
+
+echo sqlCari("20260001");`
+      },
+      {
+        judul: "Cari nama (simulasi SELECT)",
+        soal: "Lengkapi cariNama(): cari baris di $data yang id-nya sama dengan $id, kembalikan kolom \"nama\". Jika tidak ketemu, kembalikan \"tidak ada\".",
+        starter: `<?php
+$data = [
+    ["id" => 1, "nama" => "Budi"],
+    ["id" => 2, "nama" => "Siti"],
+    ["id" => 3, "nama" => "Andi"],
+];
+
+function cariNama($data, $id) {
+    // TULIS KODE KAMU DI SINI
+}
+
+echo cariNama($data, 2) . PHP_EOL;
+echo cariNama($data, 1) . PHP_EOL;
+echo cariNama($data, 9);`,
+        cek: { mode: "exact", expect: "Siti\nBudi\ntidak ada" },
+        hint: "foreach ($data as $baris) { if ($baris[\"id\"] === $id) return $baris[\"nama\"]; } lalu return \"tidak ada\" setelah perulangan.",
+        solusi: `<?php
+$data = [
+    ["id" => 1, "nama" => "Budi"],
+    ["id" => 2, "nama" => "Siti"],
+    ["id" => 3, "nama" => "Andi"],
+];
+
+function cariNama($data, $id) {
+    foreach ($data as $baris) {
+        if ($baris["id"] === $id) {
+            return $baris["nama"];
+        }
+    }
+    return "tidak ada";
+}
+
+echo cariNama($data, 2) . PHP_EOL;
+echo cariNama($data, 1) . PHP_EOL;
+echo cariNama($data, 9);`
+      }
+    ],
   }
 ];
 
@@ -602,11 +866,12 @@ function quizSlide(m, qi, idx) {
 addSlide(`
   <div class="rise" style="--d:.02s"><span class="logo-mark">&lt;?php</span></div>
   <h1 class="rise" style="--d:.1s;margin-top:1.2rem">Catatan Interaktif<br><span class="g-php">Pemrograman Dasar</span></h1>
-  <p class="lead rise" style="--d:.2s">${esc(T)}.<br>Lima materi Pertemuan 9 sampai 13 dalam slide interaktif: kata kunci, konsep, contoh kode, demo yang bisa dicoba, lalu quiz. Soalnya dari kuis kilat dan variasi pertanyaan ujian.</p>
+  <p class="lead rise" style="--d:.2s">${esc(T)}.<br>Lima materi Pertemuan 9 sampai 13 dalam slide interaktif: kata kunci, konsep, contoh kode, demo yang bisa dicoba, quiz — plus latihan mengetik kode PHP sendiri yang langsung divalidasi di browser. Soalnya dari kuis kilat dan variasi pertanyaan ujian.</p>
   <div class="cover-stats rise" style="--d:.3s">
     <span class="chip" style="--c:var(--m9)">📚 ${MATERI.length} materi</span>
     <span class="chip" style="--c:var(--m10)">🧪 5 demo interaktif</span>
     <span class="chip" style="--c:var(--m11)">⭐ ${QUIZ_TOTAL} soal quiz</span>
+    <span class="chip" style="--c:var(--m12)">✍️ ${MATERI.reduce((n, m) => n + (m.latihan ? m.latihan.length : 0), 0)} latihan kode</span>
   </div>
   <div class="cover-cta rise" style="--d:.42s">
     <button class="btn" data-go="1">Mulai belajar →</button>
@@ -618,12 +883,12 @@ addSlide(`
 addSlide(`
   <div class="rise" style="--d:.02s"><span class="kicker"><span class="dot"></span>Peta Materi</span></div>
   <h2 class="rise" style="--d:.09s">Lima materi, satu perjalanan</h2>
-  <p class="lead rise" style="--d:.16s">Klik kartu untuk lompat ke materinya, atau jalan urut dengan tombol Berikutnya. Tiap materi: kata kunci → konsep → kode → demo → quiz.</p>
+  <p class="lead rise" style="--d:.16s">Klik kartu untuk lompat ke materinya, atau jalan urut dengan tombol Berikutnya. Tiap materi: kata kunci → konsep → kode → demo → quiz, plus latihan mengetik kode sendiri.</p>
   <div class="map-grid mt">${MATERI.map((m, i) => `
     <button class="map-card rise" style="--c:${m.color};--d:${.24 + i * .07}s" data-jump="${m.id}">
       <span class="ic">${m.icon}</span>
       <h3>${esc(m.title)}</h3><p>${esc(m.tagline)}</p>
-      <span class="meta"><span>${esc(m.meet)}</span><span class="quiz-badge" data-badge="${m.id}">Quiz 0/5</span></span>
+      <span class="meta"><span>${esc(m.meet)}</span><span class="meta-right"><span class="quiz-badge" data-badge="${m.id}">Quiz 0/5</span><span class="quiz-badge latih-badge" data-latih="${m.id}">Kode 0/${m.latihan.length}</span></span></span>
     </button>`).join("")}</div>`,
   { title: "Peta Materi", chapter: "Pembuka", color: "var(--php)" });
 
@@ -638,6 +903,7 @@ for (const m of MATERI) {
       <span class="chip" style="--c:${m.color}">🔑 ${m.keywords.length} kata kunci</span>
       <span class="chip" style="--c:${m.color}">⭐ 5 soal quiz</span>
       <span class="chip" style="--c:${m.color}">🧪 demo interaktif</span>
+      <span class="chip" style="--c:${m.color}">✍️ ${m.latihan.length} latihan mengetik</span>
     </div>
     <div class="cover-cta rise" style="--d:.42s"><button class="btn" data-jump-next>Mulai materi →</button></div>`,
     { title: m.title, chapter: m.meet, color: m.color, materi: m.id });
@@ -659,6 +925,72 @@ for (const m of MATERI) {
 
   addSlide(header(m, "Jebakan & Tips", m.tips.title, null) + tipsSlide(m),
     { title: m.title + ": Tips", chapter: m.meet, color: m.color, materi: m.id });
+
+  for (let xi = 0; xi < m.latihan.length; xi++) {
+    const ex = m.latihan[xi];
+    addSlide(latihanSlide(m, ex, xi),
+      { title: m.title + ": Latihan " + (xi + 1), chapter: m.meet, color: m.color, materi: m.id, latihan: true, indexLatihan: xi });
+    const se = slides[slides.length - 1].el;
+    const ta = se.querySelector(".ex-editor");
+    const out = se.querySelector('[data-role="out"]'), st = se.querySelector('[data-role="status"]');
+    const key = m.id + "-" + xi;
+    const setStatus = (txt, cls) => { st.textContent = txt; st.className = "ex-status" + (cls ? " " + cls : ""); };
+    const showOut = (html, cls) => { out.hidden = false; out.className = "ex-out" + (cls ? " " + cls : ""); out.innerHTML = html; };
+    const normOut = s => String(s || '').replace(String.fromCharCode(13), '').trim();
+    const exec = async (btn, check) => {
+      btn.disabled = true; setStatus('⏳ menjalankan PHP…', '');
+      const t0 = Date.now();
+      // namespace unik per run: PHP worker persisten antar run,
+      // jadi deklarasi function dari percobaan sebelumnya tidak bentrok.
+      let code = ta.value.replace(/^<\?php/i, (m) => m + '\nnamespace r' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36) + ';\n');
+      const res = await phpRunner(code);
+      btn.disabled = false;
+      const dt = ((Date.now() - t0) / 1000).toFixed(2) + 's';
+      if (res.timedOut) {
+        setStatus('⏱️ dihentikan — kemungkinan infinite loop', 'bad');
+        showOut('<span class="bad">Eksekusi dihentikan setelah 8 detik.</span> <span class="hint">Cek perulanganmu: while / for / foreach yang kondisinya tidak pernah berhenti.</span>', 'bad');
+        return;
+      }
+      if (res.error) {
+        setStatus('❌ error eksekusi', 'bad');
+        showOut('<span class="bad">' + esc(res.error) + '</span>', 'bad');
+        return;
+      }
+      const actual = res.stdout || '';
+      const fatal = /Fatal error|Parse error|Uncaught/.test(res.stdout + res.stderr);
+      if (!check) {
+        setStatus(fatal ? '⚠️ terdeteksi error fatal' : '✔ selesai (' + dt + ')', fatal ? 'bad' : 'ok');
+        showOut('<span class="hl-cm">// output (' + dt + ')</span><pre class="ex-pre">' + esc(actual || '(tidak ada output)') + '</pre>' + (res.stderr ? '<span class="hl-cm">// stderr</span><pre class="ex-pre">' + esc(res.stderr) + '</pre>' : ''), fatal ? 'bad' : '');
+        return;
+      }
+      const exp = ex.cek.expect;
+      const ok = !fatal && (ex.cek.mode === 'contains' ? actual.includes(exp) : normOut(actual) === normOut(exp));
+      let html;
+      if (ok) {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('pemdas-latihan') || '{}'); } catch (err) {}
+        saved[key] = 1; localStorage.setItem('pemdas-latihan', JSON.stringify(saved));
+        setStatus('✅ Benar! Tersimpan', 'ok');
+        html = '<span class="ok">✅ Output kamu sesuai. Latihan ini ditandai selesai.</span>' +
+          '<span class="hl-cm">// output (' + dt + ')</span><pre class="ex-pre">' + esc(actual) + '</pre>';
+      } else {
+        setStatus('❌ Belum pas', 'bad');
+        html = '<span class="bad">❌ Output belum sesuai.</span>' + (fatal ? ' <span class="bad">Terdeteksi error fatal — periksa tulisan kode kamu.</span>' : '') +
+          '<span class="hl-cm">// output kamu (' + dt + ')</span><pre class="ex-pre">' + esc(actual || '(tidak ada output)') + '</pre>' +
+          '<span class="hl-cm">// yang diharapkan</span><pre class="ex-pre ex-exp">' + esc(exp) + '</pre>';
+      }
+      showOut(html, ok ? 'ok' : 'bad');
+      if (ok) updateLatihanUI();
+    };
+    se.querySelector('[data-lx="run"]').addEventListener('click', e => exec(e.currentTarget, false));
+    se.querySelector('[data-lx="check"]').addEventListener('click', e => exec(e.currentTarget, true));
+    se.querySelector('[data-lx="hint"]').addEventListener('click', () => {
+      showOut('<span class="hl-cm">// petunjuk</span><pre class="ex-pre ex-hint">' + esc(ex.hint) + '</pre>', '');
+    });
+    se.querySelector('[data-lx="solve"]').addEventListener('click', () => {
+      showOut('<span class="hl-cm">// salah satu solusi (kode kamu boleh beda, yang penting outputnya sama)</span><pre class="ex-pre ex-sol">' + esc(ex.solusi) + '</pre>', '');
+    });
+  }
 
   for (let qi = 0; qi < m.quiz.length; qi++) {
     const idx = slides.length;
@@ -719,6 +1051,7 @@ document.addEventListener("keydown", e => {
     if (e.key === "Escape") closeOverview();
     return;
   }
+  if (e.target.closest("textarea, input, select, [contenteditable=true]")) return;
   if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); goto(state.cur + 1); }
   else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); goto(state.cur - 1); }
   else if (e.key === "Home") { e.preventDefault(); goto(0); }
@@ -728,7 +1061,7 @@ document.addEventListener("keydown", e => {
 /* swipe */
 let sx = null;
 const stage = $("#stage");
-stage.addEventListener("pointerdown", e => { sx = e.clientX; });
+stage.addEventListener("pointerdown", e => { sx = e.target.closest("textarea, input, select") ? null : e.clientX; });
 stage.addEventListener("pointerup", e => {
   if (sx === null) return;
   const dx = e.clientX - sx;
@@ -826,6 +1159,7 @@ $("#fs-btn").addEventListener("click", () => {
 const initial = parseInt((location.hash || "").replace("#", ""), 10);
 goto(isNaN(initial) ? 0 : Math.max(0, Math.min(TOTAL - 1, initial)));
 updateQuizUI();
+updateLatihanUI();
 
 /* ============================================================
    DEMO INTERAKTIF
@@ -1120,3 +1454,114 @@ function buildDemoCrud(box) {
 
 /* build semua demo */
 MATERI.forEach(buildDemo);
+/* ============================================================
+   LATIHAN KODE — tulis PHP sendiri, divalidasi di browser.
+   Engine: php-wasm (PHP 8.4) dijalankan di Web Worker,
+   jadi infinite loop tidak membekukan halaman (worker dibunuh).
+   Butuh internet saat pertama kali (engine ±12 MB, lalu di-cache).
+   ============================================================ */
+const PHPW_CDN = "https://cdn.jsdelivr.net/npm/php-wasm@0.2.0";
+
+function latihanSlide(m, ex, xi) {
+  return `<div class="rise" style="--d:.02s"><span class="kicker"><span class="dot"></span>Latihan Kode ${xi + 1}</span></div>
+  <h2 class="rise" style="--d:.09s">✍️ ${esc(ex.judul)}</h2>
+  <p class="lead rise" style="--d:.16s">${esc(ex.soal)}</p>
+  <div class="ex-box rise" style="--c:${m.color};--d:.22s">
+    <textarea class="ex-editor" rows="13" spellcheck="false" aria-label="Editor kode PHP">${esc(ex.starter)}</textarea>
+    <div class="ex-bar">
+      <button class="btn small" data-lx="run">▶ Jalankan</button>
+      <button class="btn small amber" data-lx="check">✓ Cek Jawaban</button>
+      <button class="btn ghost small" data-lx="hint">💡 Petunjuk</button>
+      <button class="btn ghost small" data-lx="solve">👀 Solusi</button>
+      <span class="ex-status" data-role="status"></span>
+    </div>
+    <div class="ex-out" data-role="out" hidden></div>
+  </div>
+  <p class="hint mt"><kbd>limit</kbd> 8 detik per eksekusi · butuh internet pertama kali (engine PHP ±12 MB, lalu di-cache browser)</p>`;
+}
+
+/* ---- worker PHP: thread terpisah agar infinite loop bisa dihentikan ---- */
+const phpRunner = (() => {
+  let worker = null, seq = 0;
+  const pending = new Map();
+  function boot() {
+    if (worker) return worker;
+    const code = `
+      // shim: glue php-wasm butuh window/document, di worker tidak ada
+      self.window = self;
+      self.document = new Proxy({}, {
+        get(t, k) {
+          if (k === 'body') return null;
+          if (k === 'documentElement') return t._de || (t._de = { style: {} });
+          if (k === 'styleSheets') return [];
+          if (k === 'visibilityState') return 'visible';
+          if (k === 'title') return '';
+          if (k === 'addEventListener' || k === 'removeEventListener' || k === 'dispatchEvent') return () => {};
+          if (k === 'querySelector' || k === 'getElementById' || k === 'querySelectorAll') return () => null;
+          if (k === 'createElement') return () => t._de;
+          return undefined;
+        },
+        set() { return true; }
+      });
+      let php = null;
+      self.onmessage = async (e) => {
+        const { id, code } = e.data;
+        try {
+          const { PhpWeb } = await import('${PHPW_CDN}/PhpWeb.mjs');
+          if (!php) { php = new PhpWeb({ version: "8.4" }); await php.binary; }
+          let stdout = "", stderr = "";
+          php.onoutput = ev => { stdout += ev.detail[0]; };
+          php.onerror  = ev => { stderr += ev.detail[0]; };
+          await php.run(code);
+          self.postMessage({ id, stdout, stderr });
+        } catch (err) {
+          self.postMessage({ id, error: String((err && err.message) || err) });
+        }
+      };
+    `;
+    const blob = new Blob([code], { type: "text/javascript" });
+    worker = new Worker(URL.createObjectURL(blob));
+    worker.onmessage = ev => {
+      const p = pending.get(ev.data.id);
+      if (p) { pending.delete(ev.data.id); clearTimeout(p.t); p.resolve(ev.data); }
+    };
+    worker.onerror = ev => {
+      const errs = pending;
+      pending.clear(); worker = null;
+      errs.forEach(p => { clearTimeout(p.t); p.resolve({ error: "Worker gagal memuat PHP: " + (ev.message || "") }); });
+    };
+    return worker;
+  }
+  return function runCode(code, timeout = 8000) {
+    return new Promise(resolve => {
+      const id = ++seq;
+      pending.set(id, { resolve, t: setTimeout(() => {
+        if (pending.delete(id)) {
+          try { if (worker) worker.terminate(); } catch (err) {}
+          worker = null;   // matikan worker = hentikan infinite loop
+          resolve({ timedOut: true });
+        }
+      }, timeout) });
+      try { boot().postMessage({ id, code }); }
+      catch (err) {
+        const pr = pending.get(id);
+        if (pr) { pending.delete(id); clearTimeout(pr.t); resolve({ error: String((err && err.message) || err) }); }
+      }
+    });
+  };
+})();
+
+/* ---- badge progres latihan per materi (localStorage) ---- */
+function updateLatihanUI() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("pemdas-latihan") || "{}"); } catch (err) {}
+  MATERI.forEach(m => {
+    const list = m.latihan || [];
+    const done = list.filter((ex, xi) => saved[m.id + "-" + xi]).length;
+    const badge = document.querySelector('[data-latih="' + m.id + '"]');
+    if (badge) {
+      badge.textContent = "Kode " + done + "/" + list.length;
+      badge.classList.toggle("done", list.length > 0 && done === list.length);
+    }
+  });
+}
